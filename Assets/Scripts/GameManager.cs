@@ -1,9 +1,17 @@
+using JetBrains.Annotations;
+using System;
 using UnityEngine;
 using UnityEngine.Rendering;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
+
+    public event Action<Teams, int> OnScore;
+
+    public int ScoreTeamA { get; private set; }
+    public int ScoreTeamB { get; private set; }
+
 
     private void Awake()
     {
@@ -35,9 +43,6 @@ public class GameManager : MonoBehaviour
         //Debug.Log(ScoreTeamA);
     }
 
-    public int ScoreTeamA;
-
-    public int ScoreTeamB;
 
     private void LoadScore()
     {
@@ -55,6 +60,35 @@ public class GameManager : MonoBehaviour
         {
             PlayerPrefs.SetInt("scoreTeamB", ScoreTeamB);
         }
+
+    }
+    public void ChangeScore(Teams teams)
+    {
+        int score = 0;
+
+        if (teams == Teams.teamA)
+        {
+            ScoreTeamA++;
+            score = ScoreTeamA;
+            SaveScore("teamA");
+        }
+        else if (teams == Teams.teamB)
+        {
+            ScoreTeamB++;
+            score = ScoreTeamB;
+            SaveScore("teamB");
+        }
+
+        OnScore?.Invoke(teams, score);
+    }
+
+    public void ResetScore()
+    {
+        ScoreTeamA = 0;
+        SaveScore("teamA");
+
+        ScoreTeamB = 0;
+        SaveScore("teamB");
     }
 
 }

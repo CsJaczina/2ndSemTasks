@@ -6,19 +6,11 @@ public class Ball : MonoBehaviour
     {
         if (collision.CompareTag("PointTeamA"))
         {
-            GameManager.Instance.ScoreTeamA++;
-
-            GameManager.Instance.SaveScore("teamA");
-
-            Debug.Log(GameManager.Instance.ScoreTeamA);
+            GameManager.Instance.ChangeScore(Teams.teamA);
         }
         else if (collision.CompareTag("PointTeamB"))
         {
-            GameManager.Instance.ScoreTeamB++;
-
-            GameManager.Instance.SaveScore("teamB");
-
-            Debug.Log(GameManager.Instance.ScoreTeamB);
+            GameManager.Instance.ChangeScore(Teams.teamB);
         }
     }
 }
